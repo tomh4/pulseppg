@@ -16,6 +16,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score, average_precision_score, roc_auc_score, accuracy_score, precision_score, recall_score
 
 
+device = torch.device("cuda" if torch.cuda.is_available() else "mps")
 class Model(Base_EvalClass):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -39,7 +40,7 @@ class Model(Base_EvalClass):
         with torch.no_grad():
             for i in tqdm(range(0, X_trainval.shape[0], batch_size)):
                 X_trainval_temp.append(
-                    self.trained_net(X_trainval[i : i + batch_size].cuda())
+                    self.trained_net(X_trainval[i : i + batch_size].to(device))
                     .cpu()
                     .detach()
                     .numpy()
@@ -59,6 +60,8 @@ class Model(Base_EvalClass):
                             scoring='f1_macro', 
                             verbose=self.config.verbose, 
                             n_jobs=self.config.num_threads)
+        
+        printlog(f"Fitting grid search", self.run_dir)
         grid_search.fit(X_trainval, y_trainval)
 
         printlog(f"Finished Training {self.model_file}", self.run_dir)
@@ -95,7 +98,7 @@ class Model(Base_EvalClass):
         with torch.no_grad():
             for i in tqdm(range(0, X_test.shape[0], batch_size)):
                 X_test_temp.append(
-                    self.trained_net(X_test[i : i + batch_size].cuda())
+                    self.trained_net(X_test[i : i + batch_size].to(device))
                     .cpu()
                     .detach()
                     .numpy()
@@ -110,7 +113,7 @@ class Model(Base_EvalClass):
 
         # Calculate total metrics
         total_f1 = f1_score(y_true=y_test, y_pred=y_pred, average="macro")
-        total_auprc = average_precision_score(y_true=y_test, y_score=total_probs, average="macro")
+        total_auprc = 0 #average_precision_score(y_true=y_test, y_score=total_probs, average="macro")
         total_auroc = roc_auc_score(y_true=y_test, y_score=total_probs, average="macro", multi_class='ovo')
         total_precision = precision_score(y_true=y_test, y_pred=y_pred, average="macro")
         total_recall = recall_score(y_true=y_test, y_pred=y_pred, average="macro")

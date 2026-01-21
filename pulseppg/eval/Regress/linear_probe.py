@@ -17,6 +17,7 @@ from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, r2_score, mean_squared_error, mean_absolute_percentage_error, mean_poisson_deviance
 
 
+device = torch.device("cuda" if torch.cuda.is_available() else "mps")
 class Model(Base_EvalClass):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -43,7 +44,7 @@ class Model(Base_EvalClass):
         with torch.no_grad():
             for i in tqdm(range(0, X_trainval.shape[0], batch_size)):
                 X_trainval_temp.append(
-                    self.trained_net(X_trainval[i : i + batch_size].cuda())
+                    self.trained_net(X_trainval[i : i + batch_size].to(device))
                     .cpu()
                     .detach()
                     .numpy()
@@ -101,7 +102,7 @@ class Model(Base_EvalClass):
         with torch.no_grad():
             for i in tqdm(range(0, X_test.shape[0], batch_size)):
                 X_test_temp.append(
-                    self.trained_net(X_test[i : i + batch_size].cuda())
+                    self.trained_net(X_test[i : i + batch_size].to(device))
                     .cpu()
                     .detach()
                     .numpy()
