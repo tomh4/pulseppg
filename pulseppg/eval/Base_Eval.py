@@ -6,6 +6,8 @@ from abc import abstractmethod
 import os
 from pulseppg.models.Base_Model import Base_ModelConfig
 from pulseppg.models.Base_Model import Base_ModelClass
+from pulseppg.utils.utils import printlog
+
 
 class Base_EvalConfig(Base_ModelConfig):
     def __init__(self, 
@@ -68,7 +70,7 @@ class Base_EvalClass(Base_ModelClass):
     
     def load(self, ckpt="best", return_state_dict = False):
         
-        from utils.utils import printlog
+
 
         state_dict = torch.load(f'{self.run_dir}/checkpoint_{ckpt}.pkl', map_location=self.device)
 

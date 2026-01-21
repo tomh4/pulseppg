@@ -31,7 +31,7 @@ allpulseppg_expconfigs["pulseppg"] = RelCon_ModelConfig(
                   "n_block": 12,
                   "finalpool": "max"}
     ),
-    epochs = 20, lr=0.0001, batch_size=16, save_epochfreq=1,
+    epochs = 20, lr=0.0001, batch_size=32, save_epochfreq=1,
     eval_configs = [
     ###########################################################################
     ################### LINEAR PROBE EVAL CONFIGS #############################
@@ -40,6 +40,16 @@ allpulseppg_expconfigs["pulseppg"] = RelCon_ModelConfig(
             #     name="PPG-DaLiA | Activity | Linear Probe",
             #     model_folder="Classify",
             #     model_file="linear_probe",
+            #     data_config=SupervisedDataConfig(
+            #        data_folder="pulseppg/data/datasets/dalia/",
+            #        X_annotates=["_ppg_50Hz"],
+            #        y_annotate="_act"
+            #     ),
+            # ),
+            # Base_EvalConfig(
+            #     name="PPG-DaLiA | Activity | NN Classifier",
+            #     model_folder="Classify",
+            #     model_file="nn_classifier",
             #     data_config=SupervisedDataConfig(
             #        data_folder="pulseppg/data/datasets/dalia/",
             #        X_annotates=["_ppg_50Hz"],
@@ -56,10 +66,40 @@ allpulseppg_expconfigs["pulseppg"] = RelCon_ModelConfig(
             #        y_annotate="_stress_50Hz"
             #     ),
             # ),
+            # Base_EvalConfig(
+            #     name="WESAD | Stress (2) | SVM Classifier",
+            #     model_folder="Classify",
+            #     model_file="svm_classifier",
+            #     data_config=SupervisedDataConfig(
+            #        data_folder="pulseppg/data/datasets/wesad/binary",
+            #        X_annotates=["_ppg_50Hz"],
+            #        y_annotate="_stress_50Hz"
+            #     ),
+            # ),
+            # Base_EvalConfig(
+            #     name="WESAD | Stress (4) | Linear Probe",
+            #     model_folder="Classify",
+            #     model_file="linear_probe",
+            #     data_config=SupervisedDataConfig(
+            #        data_folder="pulseppg/data/datasets/wesad/multiclass",
+            #        X_annotates=["_ppg_50Hz"],
+            #        y_annotate="_stress_50Hz"
+            #     ),
+            # ),
+            # Base_EvalConfig(
+            #     name="WESAD | Stress (4) | SVM Classifier",
+            #     model_folder="Classify",
+            #     model_file="svm_classifier",
+            #     data_config=SupervisedDataConfig(
+            #        data_folder="pulseppg/data/datasets/wesad/multiclass",
+            #        X_annotates=["_ppg_50Hz"],
+            #        y_annotate="_stress_50Hz"
+            #     ),
+            # ),
             Base_EvalConfig(
-                name="WESAD | Stress (4) | Linear Probe",
+                name="WESAD | Stress (4) | NN Classifier",
                 model_folder="Classify",
-                model_file="linear_probe",
+                model_file="nn_classifier",
                 data_config=SupervisedDataConfig(
                    data_folder="pulseppg/data/datasets/wesad/multiclass",
                    X_annotates=["_ppg_50Hz"],
